@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Member Login</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/library.css}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-card h2 { margin-bottom: 1.5rem; color: #1e293b; }
+        .error-message { color: #dc2626; margin-bottom: 1rem; }
+        .success-message { color: #16a34a; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+<article class="login-card">
+    <h2 class="text-center">Member Login</h2>
+    <p class="text-center text-muted">Access your library account</p>
+    <p th:if="${errorMessage}" th:text="${errorMessage}" class="error-message"></p>
+    <p th:if="${successMessage}" th:text="${successMessage}" class="success-message"></p>
+    <form th:action="@{/member/login}" method="post">
+        <p class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="your@email.com">
+        </p>
+        <p class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </p>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+    </form>
+    <hr>
+    <p class="text-center mb-0">
+        <a th:href="@{/member/register}">Create member account</a>
+        &nbsp;|&nbsp;
+        <a th:href="@{/login}">Librarian Login</a>
+    </p>
+</article>
+</body>
+</html>

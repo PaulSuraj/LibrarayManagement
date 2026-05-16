@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Librarian Login</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-form {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .login-form h2 { margin-bottom: 20px; }
+        .form-control { margin-bottom: 15px; }
+        .btn { width: 100%; }
+        .error-message { color: red; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="login-form">
+                <h2 class="text-center">Librarian Login</h2>
+                <form th:action="@{/login}" method="post">
+                    <p th:if="${errorMessage}" th:text="${errorMessage}" class="error-message"></p>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Enter email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <hr>
+                <p class="text-center mb-0">
+                    <a th:href="@{/member/login}">Member Login</a>
+                    &nbsp;|&nbsp;
+                    <a th:href="@{/}">Librarian Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

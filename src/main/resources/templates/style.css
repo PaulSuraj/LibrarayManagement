@@ -1,0 +1,25 @@
+body {
+    background: url('https://www.hdcarwallpapers.com/thumbs/2021/range_rover_sv_intrepid_2022_4k_8k-t2.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white; /* Adjust text color to contrast with background */
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent background */
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+h2 {
+    color: #333; /* Title contrast */
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}

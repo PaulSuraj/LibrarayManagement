@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | Member Portal'">Member Portal</title>
+    <link rel="stylesheet" th:href="@{/css/library.css}">
+</head>
+<body>
+<aside th:fragment="sidebar" class="lms-sidebar" style="background:#0f766e;">
+    <div class="lms-brand"><span>Member</span> Portal</div>
+    <ul class="lms-nav">
+        <li><a th:href="@{/member/dashboard}" class="active">My Dashboard</a></li>
+    </ul>
+    <div class="lms-user">
+        <strong th:text="${session.memberName}">Member</strong>
+        <a th:href="@{/member/logout}" class="btn-lms btn-outline-lms" style="color:#e2e8f0;border-color:#64748b;">Logout</a>
+    </div>
+</aside>
+</body>
+</html>

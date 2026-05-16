@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body class="lms-body">
+<div class="lms-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('members')}"></aside>
+    <main class="lms-main">
+        <header class="lms-header">
+            <h1 th:text="${pageTitle}">Member Form</h1>
+        </header>
+
+        <p th:if="${errorMessage}" class="alert-lms alert-error" th:text="${errorMessage}"></p>
+
+        <section class="lms-card">
+            <form th:action="@{/members/save}" th:object="${member}" method="post" class="form-lms">
+                <input type="hidden" th:field="*{id}">
+                <p class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" th:field="*{fullName}" required>
+                    <span th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="text-danger"></span>
+                </p>
+                <p class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" th:field="*{email}" required>
+                    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"></span>
+                </p>
+                <p class="form-group">
+                    <label for="phoneNumber">Phone *</label>
+                    <input type="text" id="phoneNumber" th:field="*{phoneNumber}" required>
+                    <span th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}" class="text-danger"></span>
+                </p>
+                <p class="form-group">
+                    <label for="password">Password <span th:if="${member.id == null}">*</span></label>
+                    <input type="password" id="password" th:field="*{password}"
+                           th:placeholder="${member.id != null} ? 'Leave blank to keep current' : 'Set login password'">
+                    <small th:if="${member.id != null}" style="color:#64748b;">Member uses this to login at Member Portal.</small>
+                </p>
+                <p class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" th:field="*{address}" rows="3"></textarea>
+                </p>
+                <p>
+                    <button type="submit" class="btn-lms btn-primary-lms">Save Member</button>
+                    <a th:href="@{/members}" class="btn-lms btn-outline-lms ml-2">Cancel</a>
+                </p>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

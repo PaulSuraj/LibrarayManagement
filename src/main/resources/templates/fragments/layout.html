@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | Libase LMS'">Libase LMS</title>
+    <link rel="stylesheet" th:href="@{/css/library.css}">
+</head>
+<body>
+<aside th:fragment="sidebar(activePage)" class="lms-sidebar">
+    <div class="lms-brand"><span>Libase</span> LMS</div>
+    <ul class="lms-nav">
+        <li><a th:href="@{/dashboard}" th:classappend="${activePage == 'dashboard'} ? 'active'">Dashboard</a></li>
+        <li><a th:href="@{/books}" th:classappend="${activePage == 'books'} ? 'active'">Books</a></li>
+        <li><a th:href="@{/members}" th:classappend="${activePage == 'members'} ? 'active'">Members</a></li>
+        <li><a th:href="@{/issues}" th:classappend="${activePage == 'issues'} ? 'active'">Issue / Return</a></li>
+    </ul>
+    <div class="lms-user">
+        <strong th:text="${session.librarianName}">Librarian</strong>
+        <a th:href="@{/logout}" class="btn-lms btn-outline-lms" style="color:#e2e8f0;border-color:#64748b;">Logout</a>
+    </div>
+</aside>
+</body>
+</html>

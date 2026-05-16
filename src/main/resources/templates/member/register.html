@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Member Registration</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+        .register-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 480px;
+        }
+        .error-message { color: #dc2626; margin-bottom: 1rem; }
+        .text-danger { color: #dc2626; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<article class="register-card">
+    <h2 class="text-center">Member Registration</h2>
+    <p class="text-center text-muted">Join the library to borrow books</p>
+    <p th:if="${errorMessage}" th:text="${errorMessage}" class="error-message"></p>
+    <form th:action="@{/member/register}" th:object="${member}" method="post">
+        <p class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" th:field="*{fullName}" class="form-control" required>
+            <span th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="text-danger"></span>
+        </p>
+        <p class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" th:field="*{email}" class="form-control" required>
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"></span>
+        </p>
+        <p class="form-group">
+            <label for="password">Password *</label>
+            <input type="password" id="password" th:field="*{password}" class="form-control" required>
+        </p>
+        <p class="form-group">
+            <label for="phoneNumber">Phone *</label>
+            <input type="text" id="phoneNumber" th:field="*{phoneNumber}" class="form-control" required>
+            <span th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}" class="text-danger"></span>
+        </p>
+        <p class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" th:field="*{address}" class="form-control" rows="2"></textarea>
+        </p>
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </form>
+    <hr>
+    <p class="text-center mb-0">
+        Already have an account? <a th:href="@{/member/login}">Login here</a>
+    </p>
+</article>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Books')}"></head>
+<body class="lms-body">
+<div class="lms-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('books')}"></aside>
+    <main class="lms-main">
+        <header class="lms-header">
+            <h1>Books</h1>
+            <p>Manage book catalog and inventory.</p>
+        </header>
+
+        <p th:if="${successMessage}" class="alert-lms alert-success" th:text="${successMessage}"></p>
+        <p th:if="${errorMessage}" class="alert-lms alert-error" th:text="${errorMessage}"></p>
+
+        <section class="lms-card">
+            <header class="toolbar">
+                <h2 class="section-title" style="margin:0;">All Books</h2>
+                <a th:href="@{/books/add}" class="btn-lms btn-primary-lms">Add Book</a>
+            </header>
+            <table class="table-lms">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Category</th>
+                    <th>Total</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.id}">1</td>
+                    <td th:text="${book.title}">Title</td>
+                    <td th:text="${book.author}">Author</td>
+                    <td th:text="${book.isbn}">ISBN</td>
+                    <td th:text="${book.category}">Category</td>
+                    <td th:text="${book.totalCopies}">1</td>
+                    <td th:text="${book.availableCopies}">1</td>
+                    <td class="action-links">
+                        <a th:href="@{/books/edit/{id}(id=${book.id})}" class="edit">Edit</a>
+                        <a th:href="@{/books/delete/{id}(id=${book.id})}" class="delete"
+                           onclick="return confirm('Delete this book?');">Delete</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(books)}">
+                    <td colspan="8">No books yet. <a th:href="@{/books/add}">Add your first book</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Members')}"></head>
+<body class="lms-body">
+<div class="lms-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('members')}"></aside>
+    <main class="lms-main">
+        <header class="lms-header">
+            <h1>Members</h1>
+            <p>Manage library members who borrow books.</p>
+        </header>
+
+        <p th:if="${successMessage}" class="alert-lms alert-success" th:text="${successMessage}"></p>
+        <p th:if="${errorMessage}" class="alert-lms alert-error" th:text="${errorMessage}"></p>
+
+        <section class="lms-card">
+            <header class="toolbar">
+                <h2 class="section-title" style="margin:0;">All Members</h2>
+                <a th:href="@{/members/add}" class="btn-lms btn-primary-lms">Add Member</a>
+            </header>
+            <table class="table-lms">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="member : ${members}">
+                    <td th:text="${member.id}">1</td>
+                    <td th:text="${member.fullName}">Name</td>
+                    <td th:text="${member.email}">email</td>
+                    <td th:text="${member.phoneNumber}">phone</td>
+                    <td th:text="${#temporals.format(member.joinedDate, 'dd MMM yyyy')}">date</td>
+                    <td class="action-links">
+                        <a th:href="@{/members/edit/{id}(id=${member.id})}" class="edit">Edit</a>
+                        <a th:href="@{/members/delete/{id}(id=${member.id})}" class="delete"
+                           onclick="return confirm('Delete this member?');">Delete</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(members)}">
+                    <td colspan="6">No members yet. <a th:href="@{/members/add}">Add your first member</a>.</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body class="lms-body">
+<div class="lms-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside>
+    <main class="lms-main">
+        <header class="lms-header">
+            <h1>Dashboard</h1>
+            <p>Welcome, <span th:text="${librarianName}">Librarian</span>. Manage your library from here.</p>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <h3 th:text="${totalBooks}">0</h3>
+                <p>Total Books</p>
+            </article>
+            <article class="stat-card">
+                <h3 th:text="${totalMembers}">0</h3>
+                <p>Library Members</p>
+            </article>
+            <article class="stat-card">
+                <h3 th:text="${activeIssues}">0</h3>
+                <p>Books Issued</p>
+            </article>
+            <article class="stat-card">
+                <h3 th:text="${availableCopies}">0</h3>
+                <p>Available Copies</p>
+            </article>
+        </section>
+
+        <section class="lms-card">
+            <h2 class="section-title">Quick Actions</h2>
+            <a th:href="@{/books/add}" class="btn-lms btn-primary-lms">Add Book</a>
+            <a th:href="@{/members/add}" class="btn-lms btn-primary-lms ml-2">Add Member</a>
+            <a th:href="@{/issues/issue}" class="btn-lms btn-primary-lms ml-2">Issue Book</a>
+        </section>
+
+        <section class="lms-card" th:if="${!#lists.isEmpty(recentIssues)}">
+            <h2 class="section-title">Currently Issued Books</h2>
+            <table class="table-lms">
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issue Date</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="issue : ${recentIssues}">
+                    <td th:text="${issue.book.title}">Book</td>
+                    <td th:text="${issue.member.fullName}">Member</td>
+                    <td th:text="${#temporals.format(issue.issueDate, 'dd MMM yyyy')}">Date</td>
+                    <td>
+                        <a th:href="@{/issues/return/{id}(id=${issue.id})}" class="btn-lms btn-primary-lms">Return</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

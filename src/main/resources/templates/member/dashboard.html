@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/member-layout :: head('My Dashboard')}"></head>
+<body class="lms-body">
+<div class="lms-wrapper">
+    <aside th:replace="~{fragments/member-layout :: sidebar}"></aside>
+    <main class="lms-main">
+        <header class="lms-header">
+            <h1>My Dashboard</h1>
+            <p>Welcome, <span th:text="${memberName}">Member</span></p>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card" style="border-left-color:#0f766e;">
+                <h3 th:text="${activeBorrowed}">0</h3>
+                <p>Books Currently Borrowed</p>
+            </article>
+            <article class="stat-card" style="border-left-color:#0f766e;">
+                <h3 th:text="${#lists.size(myIssues)}">0</h3>
+                <p>Total Borrow History</p>
+            </article>
+        </section>
+
+        <section class="lms-card" th:if="${member != null}">
+            <h2 class="section-title">My Profile</h2>
+            <table class="table-lms" style="max-width:600px;">
+                <tbody>
+                <tr><th>Name</th><td th:text="${member.fullName}"></td></tr>
+                <tr><th>Email</th><td th:text="${member.email}"></td></tr>
+                <tr><th>Phone</th><td th:text="${member.phoneNumber}"></td></tr>
+                <tr><th>Address</th><td th:text="${member.address != null ? member.address : '-'}"></td></tr>
+                <tr><th>Member Since</th><td th:text="${#temporals.format(member.joinedDate, 'dd MMM yyyy')}"></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="lms-card">
+            <h2 class="section-title">My Borrowed Books</h2>
+            <table class="table-lms">
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Author</th>
+                    <th>Issue Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="issue : ${myIssues}">
+                    <td th:text="${issue.book.title}">Title</td>
+                    <td th:text="${issue.book.author}">Author</td>
+                    <td th:text="${#temporals.format(issue.issueDate, 'dd MMM yyyy')}">Date</td>
+                    <td th:text="${issue.returnDate != null ? #temporals.format(issue.returnDate, 'dd MMM yyyy') : '-'}">-</td>
+                    <td>
+                        <span th:class="${issue.status == 'ISSUED'} ? 'badge badge-issued' : 'badge badge-returned'"
+                              th:text="${issue.status}">STATUS</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(myIssues)}">
+                    <td colspan="5">You have not borrowed any books yet. Visit the library to issue a book.</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="lms-card">
+            <h2 class="section-title">Available Books in Library</h2>
+            <table class="table-lms">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Available Copies</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${availableBooks}">
+                    <td th:text="${book.title}">Title</td>
+                    <td th:text="${book.author}">Author</td>
+                    <td th:text="${book.category != null ? book.category : '-'}">-</td>
+                    <td th:text="${book.availableCopies}">0</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(availableBooks)}">
+                    <td colspan="4">No books in catalog yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>
